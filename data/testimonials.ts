@@ -1,0 +1,1 @@
+export const testimonials=[['A reliable technology partner for security and cloud planning.','Small Business Owner'],['The website and automation plan helped us look more professional.','Operations Manager'],['Clear IT advice, clean documentation, and practical support.','Startup Founder']]

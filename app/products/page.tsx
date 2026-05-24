@@ -1,0 +1,3 @@
+import Container from '@/components/Container';import SectionHeading from '@/components/SectionHeading';import ProductCard from '@/components/ProductCard';import {products} from '@/data/products';
+export const metadata={title:'Products | NarostackDigital'};
+export default function Products(){return <section className="py-16"><Container><SectionHeading eyebrow="Products" title="One-time IT software and service products" subtitle="Browse cybersecurity, cloud, helpdesk, network monitoring, development, and consulting packages."/><div className="grid gap-6 md:grid-cols-3">{products.map(p=><ProductCard key={p.slug} product={p}/>)}</div></Container></section>}

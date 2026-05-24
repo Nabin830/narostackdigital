@@ -1,0 +1,4 @@
+import Container from '@/components/Container';import Card from '@/components/Card';import Button from '@/components/Button';import {getPost,posts} from '@/data/blog';import {notFound} from 'next/navigation';
+export function generateStaticParams(){return posts.map(p=>({slug:p.slug}))}
+export function generateMetadata({params}:{params:{slug:string}}){const p=getPost(params.slug);return {title:p?`${p.title} | NarostackDigital`:'Blog'}}
+export default function BlogDetail({params}:{params:{slug:string}}){const p=getPost(params.slug);if(!p)notFound();return <section className="py-16"><Container className="max-w-4xl"><p className="font-semibold text-brand">{p.category} • {p.date} • {p.author}</p><h1 className="mt-3 text-4xl font-extrabold text-navy">{p.title}</h1><Card className="mt-8">{p.content.map(x=><p className="mb-5 text-lg text-slate-700" key={x}>{x}</p>)}<Button href="/contact">Contact NarostackDigital</Button></Card></Container></section>}

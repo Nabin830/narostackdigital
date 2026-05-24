@@ -1,0 +1,3 @@
+import Container from '@/components/Container';import SectionHeading from '@/components/SectionHeading';import CheckoutForm from '@/components/CheckoutForm';import {getProduct} from '@/data/products';
+export const metadata={title:'Checkout | NarostackDigital'};
+export default function Checkout({searchParams}:{searchParams:{product?:string}}){const product=searchParams.product?getProduct(searchParams.product):undefined;return <section className="py-16"><Container><SectionHeading title="Checkout" subtitle="Submit your order request. Payment integration can be connected later."/><CheckoutForm product={product}/></Container></section>}
